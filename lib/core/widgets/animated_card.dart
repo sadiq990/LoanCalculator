@@ -151,7 +151,12 @@ class _AnimatedCardState extends State<AnimatedCard>
                 Widget content = Container(
                   padding: widget.padding ?? const EdgeInsets.all(16),
                   decoration: decoration,
-                  child: widget.child,
+                  // Transparent Material so ListTile ink/backgrounds paint
+                  // above the card decoration instead of being hidden by it.
+                  child: Material(
+                    type: MaterialType.transparency,
+                    child: widget.child,
+                  ),
                 );
 
                 if (isDark) {
