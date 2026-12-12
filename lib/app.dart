@@ -377,7 +377,7 @@ class _NavItem extends StatelessWidget {
     return Semantics(
       button: true,
       selected: isSelected,
-      label: '$label tab',
+      label: label,
       child: GestureDetector(
         onTap: () {
           HapticFeedback.selectionClick();

@@ -46,3 +46,4 @@ app.*.map.json
 
 # Store design studio output (not app source)
 store-design/
+.preflight/

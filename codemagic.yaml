@@ -41,7 +41,7 @@ workflows:
           xcode-project use-profiles
       - name: Build IPA for App Store / TestFlight
         script: |
-          flutter build ipa --release \
+          flutter build ipa --release --build-number=$BUILD_NUMBER \
             --export-options-plist=/Users/builder/export_options.plist
     artifacts:
       - build/ios/ipa/*.ipa

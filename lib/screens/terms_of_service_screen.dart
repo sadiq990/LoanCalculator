@@ -14,6 +14,7 @@ class TermsOfServiceScreen extends StatelessWidget {
           Row(
             children: [
               IconButton(
+                tooltip: 'Back',
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.arrow_back_rounded),
               ),

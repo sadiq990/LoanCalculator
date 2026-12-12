@@ -1,6 +1,5 @@
 import 'package:flutter/cupertino.dart' show CupertinoPageTransitionsBuilder;
 import 'package:flutter/material.dart';
-import 'package:google_fonts/google_fonts.dart';
 
 /// App-wide design system with colors, typography, and animations
 class AppTheme {
@@ -198,9 +197,12 @@ class AppTheme {
   static const glassBackdropFilter = 10.0;
   static const glassOpacity = 0.25;
 
+  /// Bundled typeface (assets/fonts, all weights) — no runtime downloads.
+  static const String fontFamily = 'Inter';
+
   /// iOS SF Typography - Professional & Accessible
   static TextTheme _buildTextTheme(bool isDark) {
-    final base = GoogleFonts.interTextTheme();
+    final base = ThemeData(brightness: isDark ? Brightness.dark : Brightness.light).textTheme.apply(fontFamily: fontFamily);
     final textColor = isDark ? _darkTextPrimary : _lightTextPrimary;
     final secondaryColor = isDark ? _darkTextSecondary : _lightTextSecondary;
     final lightColor = isDark ? _darkTextLight : _lightTextLight;
@@ -349,7 +351,7 @@ class AppTheme {
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
         ),
         textStyle: WidgetStatePropertyAll(
-          GoogleFonts.inter(
+          TextStyle(fontFamily: fontFamily, 
             fontSize: 17,
             fontWeight: FontWeight.w600,
             letterSpacing: -0.4,
@@ -394,7 +396,7 @@ class AppTheme {
           RoundedRectangleBorder(borderRadius: BorderRadius.circular(radiusMd)),
         ),
         textStyle: WidgetStatePropertyAll(
-          GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600),
+          TextStyle(fontFamily: fontFamily, fontSize: 16, fontWeight: FontWeight.w600),
         ),
       ),
     );
@@ -418,7 +420,7 @@ class AppTheme {
           return null;
         }),
         textStyle: WidgetStatePropertyAll(
-          GoogleFonts.inter(fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: -0.2),
+          TextStyle(fontFamily: fontFamily, fontSize: 16, fontWeight: FontWeight.w600, letterSpacing: -0.2),
         ),
       ),
     );
@@ -475,7 +477,7 @@ class AppTheme {
       scaffoldBackgroundColor: _darkBackground,
       cardColor: _darkCardBg,
       dividerColor: _darkDivider,
-      fontFamily: GoogleFonts.inter().fontFamily,
+      fontFamily: fontFamily,
       textTheme: _buildTextTheme(true),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -483,7 +485,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
-        titleTextStyle: GoogleFonts.inter(
+        titleTextStyle: TextStyle(fontFamily: fontFamily, 
           color: _darkTextPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
@@ -551,18 +553,18 @@ class AppTheme {
         backgroundColor: Colors.transparent,
         indicatorColor: primary.withValues(alpha: 0.15),
         labelTextStyle: WidgetStatePropertyAll(
-          GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),
+          TextStyle(fontFamily: fontFamily, fontSize: 12, fontWeight: FontWeight.w600),
         ),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: _darkCardBg,
         surfaceTintColor: Colors.transparent,
-        titleTextStyle: GoogleFonts.inter(
+        titleTextStyle: TextStyle(fontFamily: fontFamily, 
           color: _darkTextPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
         ),
-        contentTextStyle: GoogleFonts.inter(
+        contentTextStyle: TextStyle(fontFamily: fontFamily, 
           color: _darkTextSecondary,
           fontSize: 15,
         ),
@@ -602,7 +604,7 @@ class AppTheme {
       scaffoldBackgroundColor: _lightBackground,
       cardColor: _lightCardBg,
       dividerColor: _lightDivider,
-      fontFamily: GoogleFonts.inter().fontFamily,
+      fontFamily: fontFamily,
       textTheme: _buildTextTheme(false),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -610,7 +612,7 @@ class AppTheme {
         elevation: 0,
         centerTitle: false,
         scrolledUnderElevation: 0,
-        titleTextStyle: GoogleFonts.inter(
+        titleTextStyle: TextStyle(fontFamily: fontFamily, 
           color: _lightTextPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
@@ -678,18 +680,18 @@ class AppTheme {
         backgroundColor: Colors.transparent,
         indicatorColor: primary.withValues(alpha: 0.1),
         labelTextStyle: WidgetStatePropertyAll(
-          GoogleFonts.inter(fontSize: 12, fontWeight: FontWeight.w600),
+          TextStyle(fontFamily: fontFamily, fontSize: 12, fontWeight: FontWeight.w600),
         ),
       ),
       dialogTheme: DialogThemeData(
         backgroundColor: _lightSurface,
         surfaceTintColor: Colors.transparent,
-        titleTextStyle: GoogleFonts.inter(
+        titleTextStyle: TextStyle(fontFamily: fontFamily, 
           color: _lightTextPrimary,
           fontSize: 20,
           fontWeight: FontWeight.w700,
         ),
-        contentTextStyle: GoogleFonts.inter(
+        contentTextStyle: TextStyle(fontFamily: fontFamily, 
           color: _lightTextSecondary,
           fontSize: 15,
         ),

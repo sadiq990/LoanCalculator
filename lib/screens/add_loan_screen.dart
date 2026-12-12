@@ -263,6 +263,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
       appBar: AppBar(
         backgroundColor: Colors.transparent,
         leading: IconButton(
+          tooltip: 'Back',
           icon: const Icon(Icons.arrow_back_rounded),
           onPressed: _prevStep,
         ),

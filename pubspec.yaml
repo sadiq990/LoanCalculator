@@ -21,7 +21,6 @@ dependencies:
   local_auth: ^3.0.0
   uuid: ^4.5.2
   flutter_staggered_animations: ^1.1.1
-  google_fonts: ^6.2.1
   confetti: ^0.7.0
   hive: ^2.2.3
   hive_flutter: ^1.1.0
@@ -50,6 +49,22 @@ flutter:
   assets:
     - assets/
 
+  # Inter 3.19 (SIL Open Font License), bundled so nothing is fetched at runtime.
+  fonts:
+    - family: Inter
+      fonts:
+        - asset: assets/fonts/Inter-400.ttf
+        - asset: assets/fonts/Inter-500.ttf
+          weight: 500
+        - asset: assets/fonts/Inter-600.ttf
+          weight: 600
+        - asset: assets/fonts/Inter-700.ttf
+          weight: 700
+        - asset: assets/fonts/Inter-800.ttf
+          weight: 800
+        - asset: assets/fonts/Inter-900.ttf
+          weight: 900
+
 flutter_launcher_icons:
   ios: true
   android: true
@@ -64,4 +79,4 @@ flutter_native_splash:
   ios: true
   android: true
   web: false
-  fullscreen: true
+  fullscreen: false

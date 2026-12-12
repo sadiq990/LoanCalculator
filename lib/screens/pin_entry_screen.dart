@@ -336,7 +336,12 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
 
   Widget _buildNumberButton(String digit) {
     final disabled = _isLockedOut || _isVerifying;
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      enabled: !disabled,
+      label: digit,
+      excludeSemantics: true,
+      child: GestureDetector(
       onTap: disabled ? null : () => _addDigit(digit),
       child: Opacity(
         opacity: disabled ? 0.35 : 1.0,
@@ -359,12 +364,18 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
           ),
         ),
       ),
+      ),
     );
   }
 
   Widget _buildDeleteButton() {
     final disabled = _isLockedOut || _isVerifying;
-    return GestureDetector(
+    return Semantics(
+      button: true,
+      enabled: !disabled,
+      label: 'Delete',
+      excludeSemantics: true,
+      child: GestureDetector(
       onTap: disabled ? null : _removeDigit,
       child: Opacity(
         opacity: disabled ? 0.35 : 1.0,
@@ -383,6 +394,7 @@ class _PinEntryScreenState extends State<PinEntryScreen> {
             ),
           ),
         ),
+      ),
       ),
     );
   }

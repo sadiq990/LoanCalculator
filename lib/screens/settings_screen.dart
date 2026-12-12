@@ -419,6 +419,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
                         children: [
                           if (isEnabled)
                             IconButton(
+                              tooltip: 'Edit date',
                               icon: const Icon(Icons.edit_calendar_rounded, size: 20),
                               color: AppTheme.primary,
                               onPressed: () async {
@@ -518,7 +519,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
             ),
             title: const Text('Biometric Unlock',
                 style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15)),
-            subtitle: Text('Use FaceID/TouchID to open app',
+            subtitle: Text('Use Face ID or Touch ID to open the app',
                 style: TextStyle(fontSize: 12, color: AppTheme.textLight)),
             trailing: Switch.adaptive(
               value: settings.biometricEnabled,
@@ -739,6 +740,21 @@ class _SettingsScreenState extends State<SettingsScreen> {
             onPressed: () => _openSupport(context),
             child: Text(
               'Support & Contact',
+              style: TextStyle(
+                color: AppTheme.primary,
+                fontWeight: FontWeight.w600,
+                fontSize: 13,
+              ),
+            ),
+          ),
+          const SizedBox(height: 4),
+          TextButton(
+            onPressed: () => showLicensePage(
+              context: context,
+              applicationName: 'Loan Tracker',
+            ),
+            child: Text(
+              'Open-Source Licenses',
               style: TextStyle(
                 color: AppTheme.primary,
                 fontWeight: FontWeight.w600,

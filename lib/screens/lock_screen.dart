@@ -151,7 +151,7 @@ class _LockScreenState extends State<LockScreen> with SingleTickerProviderStateM
                       child: FilledButton.icon(
                         onPressed: _authenticate,
                         icon: const Icon(Icons.fingerprint_rounded),
-                        label: Text(_biometricFailed ? 'Try Again' : 'Unlock with Biometrics'),
+                        label: Text(_biometricFailed ? 'Try Again' : 'Unlock'),
                       ),
                     ),
                     const SizedBox(height: 16),

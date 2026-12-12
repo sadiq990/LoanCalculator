@@ -728,7 +728,10 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
           ),
         ),
         // Main FAB
-        GestureDetector(
+        Semantics(
+          button: true,
+          label: _fabExpanded ? 'Close menu' : 'Add loan',
+          child: GestureDetector(
           onTap: _loans.isEmpty ? _navigateToAddLoan : _toggleFab,
           child: AnimatedContainer(
             duration: AppTheme.animFast,
@@ -751,6 +754,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
               child: const Icon(Icons.add_rounded, color: Colors.white, size: 28),
             ),
           ),
+        ),
         ),
       ],
     );

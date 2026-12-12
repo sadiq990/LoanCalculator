@@ -36,7 +36,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
     ),
     OnboardingData(
       title: 'Secure & Private',
-      description: 'Your financial data stays on your device. Secure it with FaceID or Fingerprint.',
+      description: 'Your financial data stays on your device. Lock it with Face ID or Touch ID.',
       icon: Icons.security_rounded,
       color: AppTheme.warning,
     ),

@@ -1,5 +1,6 @@
 import 'package:pdf/pdf.dart';
 import 'package:pdf/widgets.dart' as pw;
+import 'package:flutter/services.dart' show rootBundle;
 import 'package:printing/printing.dart';
 import 'package:intl/intl.dart';
 import '../models/loan.dart';
@@ -34,8 +35,11 @@ class PdfService {
 
     pw.ThemeData theme;
     try {
-      final regular = await PdfGoogleFonts.notoSansRegular();
-      final bold = await PdfGoogleFonts.notoSansBold();
+      // Bundled Inter (assets/fonts) so exporting never hits the network.
+      final regular =
+          pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-400.ttf'));
+      final bold =
+          pw.Font.ttf(await rootBundle.load('assets/fonts/Inter-700.ttf'));
       theme = pw.ThemeData.withFont(base: regular, bold: bold);
     } catch (_) {
       theme = pw.ThemeData.base();

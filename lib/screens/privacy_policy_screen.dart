@@ -14,6 +14,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           Row(
             children: [
               IconButton(
+                tooltip: 'Back',
                 onPressed: () => Navigator.pop(context),
                 icon: const Icon(Icons.arrow_back_rounded),
               ),
@@ -27,7 +28,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           _section('1. Data Collection', 
             'Loan Tracker is designed with privacy in mind. Your financial data, loan details, and payment history are stored locally on your device and are never transmitted to our servers.'),
           _section('2. Biometric Data', 
-            'If you enable Biometric Unlock, authentication is handled by the operating system (FaceID/Fingerprint). We do not have access to your biometric data.'),
+            'If you enable Biometric Unlock, authentication is handled by the operating system (Face ID or Touch ID). We do not have access to your biometric data.'),
           _section('3. PDF Export', 
             'When you export reports, the data is processed on-device to generate the document. You have full control over where these files are stored or shared.'),
           _section('4. Third Party Services', 
