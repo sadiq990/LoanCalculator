@@ -57,8 +57,11 @@ flutter_launcher_icons:
   remove_alpha_ios: true
 
 flutter_native_splash:
-  color: "#F8FAFC"
-  image: assets/icon.png
+  # Static launch screen (Apple: no animation here). Matches the first frame of
+  # the animated IntroSplash in lib/core/widgets/loan_tracker_intro.dart.
+  color: "#3B82F6"
+  color_dark: "#0F172A"
   ios: true
   android: true
+  web: false
   fullscreen: true

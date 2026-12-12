@@ -12,6 +12,7 @@ import 'screens/analytics_screen.dart';
 import 'screens/settings_screen.dart';
 import 'screens/lock_screen.dart';
 import 'screens/onboarding_screen.dart';
+import 'core/widgets/loan_tracker_intro.dart';
 
 class LoanApp extends StatefulWidget {
   const LoanApp({super.key});
@@ -23,6 +24,8 @@ class LoanApp extends StatefulWidget {
 class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
   bool _showPrivacyVeil = false;
   bool _isLocked = true;
+  // Animated logo intro, shown once per cold start (skipped with Reduce Motion).
+  bool _showIntro = true;
   DateTime? _pausedAt;
 
   @override
@@ -113,7 +116,11 @@ class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
         );
 
         Widget homeWidget;
-        if (!settings.isLoaded) {
+        if (_showIntro) {
+          homeWidget = IntroSplash(
+            onFinished: () => setState(() => _showIntro = false),
+          );
+        } else if (!settings.isLoaded) {
           homeWidget = const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
@@ -148,7 +155,13 @@ class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
               ],
             );
           },
-          home: homeWidget,
+          home: AnimatedSwitcher(
+            duration: const Duration(milliseconds: 300),
+            child: KeyedSubtree(
+              key: ValueKey<bool>(_showIntro),
+              child: homeWidget,
+            ),
+          ),
         );
       },
     );
