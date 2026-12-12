@@ -32,9 +32,9 @@ class PrivacyPolicyScreen extends StatelessWidget {
           _section('3. PDF Export', 
             'When you export reports, the data is processed on-device to generate the document. You have full control over where these files are stored or shared.'),
           _section('4. Third Party Services', 
-            'This app does not use third-party tracking, analytics, or advertising services. No data is sold or shared with third parties.'),
+            'This app does not use third-party tracking, analytics, or advertising services, and it does not connect to any server. No data is sold or shared with third parties.'),
           _section('5. Contact',
-            'For any questions regarding privacy, please contact us at: support@loantracker.app'),
+            'For any questions regarding privacy, please visit our support page: sadiq990.github.io/LoanCalculator/support.html'),
           _section('6. Data Storage',
             'All your financial data is stored locally on your device using secure storage. We do not have access to any of your personal or financial information. You can delete all data by uninstalling the app.'),
           _section('7. Changes to This Policy',
@@ -42,7 +42,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           const SizedBox(height: 48),
           Center(
             child: Text(
-              'Last Updated: March 2025',
+              'Last Updated: December 12, 2026',
               style: TextStyle(color: AppTheme.textLight, fontSize: 13),
             ),
           ),

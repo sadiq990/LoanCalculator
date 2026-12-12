@@ -30,7 +30,7 @@ class TermsOfServiceScreen extends StatelessWidget {
           _section('2. Description of Service',
             'Loan Tracker is a personal finance management tool designed to help you track and manage your loan payments, view amortization schedules, and monitor your debt payoff progress.'),
           _section('3. User Responsibilities',
-            'You agree to:\n• Use the app only for lawful purposes\n• Provide accurate information when entering loan data\n• Keep your device secure to prevent unauthorized access\n• Accept responsibility for all activity under your account'),
+            'You agree to:\n• Use the app only for lawful purposes\n• Provide accurate information when entering loan data\n• Keep your device secure to prevent unauthorized access'),
           _section('4. Financial Information Disclaimer',
             'Loan Tracker provides calculations and estimates based on the information you input. While we strive for accuracy, we cannot guarantee the precision of all calculations. Always verify critical financial decisions with official sources or financial advisors. This app is not a substitute for professional financial advice.'),
           _section('5. Data Accuracy',
@@ -48,11 +48,11 @@ class TermsOfServiceScreen extends StatelessWidget {
           _section('11. Governing Law',
             'These terms shall be governed by and construed in accordance with applicable laws, without regard to its conflict of law provisions.'),
           _section('12. Contact',
-            'For any questions regarding these Terms of Service, please contact us at: support@loantracker.app'),
+            'For any questions regarding these Terms of Service, please visit our support page: sadiq990.github.io/LoanCalculator/support.html'),
           const SizedBox(height: 48),
           Center(
             child: Text(
-              'Last Updated: March 2025',
+              'Last Updated: December 12, 2026',
               style: TextStyle(color: AppTheme.textLight, fontSize: 13),
             ),
           ),

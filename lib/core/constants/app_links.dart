@@ -1,16 +1,14 @@
 /// Legal and support links for Loan Tracker.
+/// Pages live in docs/ and are served by GitHub Pages.
 class AppLinks {
   AppLinks._();
 
-  // TODO: Replace with production Privacy Policy URL before App Store submission
-  static const String privacyPolicyUrl = 'https://loantracker.example.com/privacy';
+  static const String _base = 'https://sadiq990.github.io/LoanCalculator';
 
-  // TODO: Replace with production Terms of Service URL before App Store submission
-  static const String termsUrl = 'https://loantracker.example.com/terms';
+  static const String privacyPolicyUrl = '$_base/privacy.html';
 
-  // TODO: Replace with production Support URL before App Store submission
-  static const String supportUrl = 'https://loantracker.example.com/support';
+  static const String termsUrl = '$_base/terms.html';
 
-  // TODO: Replace with production Support Email before App Store submission
-  static const String supportEmail = 'support@loantracker.example.com';
+  /// Support page; contact is via GitHub Issues until a support email exists.
+  static const String supportUrl = '$_base/support.html';
 }

@@ -803,21 +803,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
   }
 
   Future<void> _openSupport(BuildContext context) async {
-    final emailUri = Uri(
-      scheme: 'mailto',
-      path: AppLinks.supportEmail,
-      queryParameters: {'subject': 'Loan Tracker Support'},
-    );
     try {
-      final launched = await launchUrl(emailUri);
-      if (!launched) {
-        await launchUrl(Uri.parse(AppLinks.supportUrl), mode: LaunchMode.externalApplication);
-      }
-    } catch (_) {
-      try {
-        await launchUrl(Uri.parse(AppLinks.supportUrl), mode: LaunchMode.externalApplication);
-      } catch (_) {}
-    }
+      await launchUrl(Uri.parse(AppLinks.supportUrl), mode: LaunchMode.externalApplication);
+    } catch (_) {}
   }
 
   Future<bool> _authenticateSecurityAction(BuildContext context, SettingsProvider settings) async {

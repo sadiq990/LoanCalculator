@@ -4,7 +4,14 @@ Tool: app-store-preflight 1.2.0, App Review Guidelines of 2026-10-16. 1,774 chec
 Full report: `.preflight/20261212-1056/PREFLIGHT_REPORT.md` (gitignored).
 **This lowers rejection risk. It guarantees nothing: App Review decides.**
 
-## Verdict: NOT READY to submit today (1 blocker, a few hours of work)
+## Verdict: NOT READY to submit today — blocker fixed in code, pages not live yet
+
+**Update (same day):**
+- Privacy, terms and support pages were added in `docs/` for GitHub Pages.
+- The app links now point to https://sadiq990.github.io/LoanCalculator/.
+- Support contact is GitHub Issues; there is no email yet.
+- Covered by `test/app_links_test.dart`.
+- The pages go live only after these branches are pushed and merged to main and GitHub Pages is turned on (main, /docs).
 
 | ❌ FAIL | ⚠️ WARN | 🌐 ASC | ✋ MANUAL | ✅ PASS | ➖ NA |
 |---|---|---|---|---|---|

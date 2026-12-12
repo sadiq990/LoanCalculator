@@ -4,6 +4,9 @@ Every item marked VERIFY needs your own answer. None of these answers was guesse
 
 ## Blocking
 
+- [ ] Push and merge to main, then GitHub repo → Settings → Pages → Deploy from branch `main`, folder `/docs`. After that, check that the 3 URLs open.
+- [ ] Optional: a support email. Until then, support is via GitHub Issues (the repo must stay public).
+
 - [ ] **VERIFY: Privacy policy URL.** Host the page; the in-app text in `lib/screens/privacy_policy_screen.dart` can be the source. Send me the URL.
 - [ ] **VERIFY: Terms URL.** Optional for a free app with no accounts. Apple's standard EULA is enough if you don't want your own.
 - [ ] **VERIFY: Support URL and support email.** Use one monitored address.
