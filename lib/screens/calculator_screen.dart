@@ -851,7 +851,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
             ),
           ),
           const SizedBox(height: 16),
-          const Divider(),
+          Divider(color: AppTheme.divider),
           const SizedBox(height: 12),
 
           // 2. Extra interest you pay (total interest) & 3. Total you repay
@@ -877,7 +877,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                         style: TextStyle(
                           fontSize: 19,
                           fontWeight: FontWeight.w800,
-                          color: AppTheme.warning,
+                          color: AppTheme.warningText,
                         ),
                       ),
                     ],

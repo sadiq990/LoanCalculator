@@ -124,7 +124,7 @@ class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
           homeWidget = const Scaffold(
             body: Center(child: CircularProgressIndicator()),
           );
-        } else if (!settings.isOnboarded && !kIsWeb) {
+        } else if (!settings.isOnboarded) {
           homeWidget = const OnboardingScreen();
         } else if (settings.biometricEnabled && _isLocked) {
           homeWidget = LockScreen(
@@ -139,7 +139,7 @@ class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
         }
 
         return MaterialApp(
-          title: 'Loan Tracker',
+          title: 'Private Offline Tracker',
           debugShowCheckedModeBanner: false,
           theme: AppTheme.buildLightTheme(),
           darkTheme: AppTheme.buildDarkTheme(),
@@ -193,7 +193,7 @@ class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
               ),
               const SizedBox(height: 20),
               const Text(
-                'Loan Tracker',
+                'Private Offline Tracker',
                 style: TextStyle(
                   fontSize: 22,
                   fontWeight: FontWeight.w800,

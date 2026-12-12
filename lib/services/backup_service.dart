@@ -1,9 +1,8 @@
 import 'dart:convert';
-import 'dart:io';
 import 'package:flutter/material.dart';
 import 'package:intl/intl.dart';
 import 'package:package_info_plus/package_info_plus.dart';
-import 'package:file_picker/file_picker.dart';
+import 'package:file_selector/file_selector.dart';
 import '../core/utils/file_exporter.dart';
 import '../models/loan.dart';
 import '../providers/settings_provider.dart';
@@ -59,32 +58,23 @@ class BackupService {
       content: jsonString,
       fileName: fileName,
       mimeType: 'application/json',
-      subject: 'Loan Tracker Backup ($dateStr)',
+      subject: 'Private Offline Tracker Backup ($dateStr)',
     );
   }
 
   /// Picks a file and validates schemaVersion & structure before touching storage
   static Future<BackupPreview?> pickAndValidateBackup() async {
-    final result = await FilePicker.pickFiles(
-      type: FileType.custom,
-      allowedExtensions: ['json'],
-      withData: true,
+    // file_selector opens only the iOS document picker (no photo/music APIs).
+    const jsonType = XTypeGroup(
+      label: 'JSON backup',
+      extensions: <String>['json'],
+      uniformTypeIdentifiers: <String>['public.json'],
     );
-
-    if (result == null || result.files.isEmpty) {
+    final XFile? file = await openFile(acceptedTypeGroups: <XTypeGroup>[jsonType]);
+    if (file == null) {
       return null;
     }
-
-    final file = result.files.single;
-    String content;
-    if (file.bytes != null) {
-      content = utf8.decode(file.bytes!);
-    } else if (file.path != null) {
-      final ioFile = File(file.path!);
-      content = await ioFile.readAsString();
-    } else {
-      throw const FormatException('Cannot access selected backup file.');
-    }
+    final String content = await file.readAsString();
 
     return parseBackupJson(content);
   }
@@ -109,7 +99,7 @@ class BackupService {
 
     if (schemaVersion > currentSchemaVersion) {
       throw FormatException(
-        'This backup was created with a newer version of Loan Tracker (schema version $schemaVersion). '
+        'This backup was created with a newer version of Private Offline Tracker (schema version $schemaVersion). '
         'Please update the app to restore it.',
       );
     }

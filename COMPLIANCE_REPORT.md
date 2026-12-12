@@ -92,3 +92,27 @@ Recommended before launch (the 4.3 risk makes polish matter):
 - **Not seen in Apple's tools:** the privacy manifest aggregation in Xcode's privacy report, and signing of Flutter.xcframework.
 - **No App Store Connect pass** (skipped): metadata, privacy labels, age rating and category.
 - **All screenshots are Chrome renders**, not iPhone captures.
+
+## Update 2 (2026-12-12): release polish (branch `feat/release-polish`)
+
+**App name.** App Store name "Private Offline Tracker". The home-screen name is "Offline Tracker", because iOS truncates names longer than about 12–13 characters.
+
+Remaining warnings, resolved:
+
+| Item | Status |
+|---|---|
+| 1. UIScene lifecycle | SceneDelegate, scene manifest and FlutterImplicitEngineDelegate added, copied from the Flutter 3.50.2 iOS template. **Needs a Codemagic build and TestFlight launch to confirm.** |
+| 2. file_picker purpose strings | Removed. Backup import now uses `file_selector`, which only opens the document picker. Under Swift Package Manager (Flutter's default) file_picker always compiled photo and music APIs. |
+| 3. Contrast | New `successText` / `warningText` tokens (#15803D / #B45309, 4.8–5.0:1) on all text. Icons are unchanged. |
+| 4. HIG: theme switch and intro | Kept on purpose: the in-app theme defaults to System, and the intro is the requested animated logo, skipped with Reduce Motion. |
+| 5. Dead screens | Deleted. |
+| 6. Hive not encrypted | Now AES-256. The key is in the Keychain. Old unencrypted data is migrated, and a missing key keeps the data as `.bak`. Tests: `test/encrypted_box_test.dart`. |
+| 7. Chart VoiceOver | Text summary added. Test in `test/accessibility_test.dart`. |
+| 8. Codemagic | The placeholder email and App ID were removed. Flutter is pinned to 3.50.2. `flutter analyze` no longer fails the build on info lints: before this fix, every CI build would have stopped at that step. |
+| Onboarding | Now shows on first launch everywhere. It was skipped on web, which is why it never appeared in Chrome. |
+| Result-card divider | Was black. Now uses the theme divider colour. |
+
+**Still open:**
+- Primary blue `#3B82F6` on white is 3.68:1. That is fine for bold or large text, but slightly low for 13 px link text.
+- Real-device checks.
+- App Store Connect entries.

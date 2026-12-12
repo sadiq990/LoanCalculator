@@ -66,6 +66,14 @@ class AppTheme {
       _isDark ? _darkSuccessLight : _lightSuccessLight;
   
   static const warning = Color(0xFFF59E0B); // Amber 500
+
+  /// Text-safe variants: Green 500 / Amber 500 are only ~2.2:1 on white,
+  /// below the 4.5:1 text minimum. Light mode uses Green 700 / Amber 700
+  /// (~5:1); dark mode keeps the bright tones (>6:1 on slate).
+  static Color get successText =>
+      _isDark ? success : const Color(0xFF15803D);
+  static Color get warningText =>
+      _isDark ? warning : const Color(0xFFB45309);
   static const warningLight = Color(0xFFFEF3C7); // Amber 100
   
   static const error = Color(0xFFEF4444); // Red 500
@@ -478,6 +486,7 @@ class AppTheme {
       cardColor: _darkCardBg,
       dividerColor: _darkDivider,
       fontFamily: fontFamily,
+      dividerTheme: const DividerThemeData(color: _darkDivider, thickness: 1),
       textTheme: _buildTextTheme(true),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,
@@ -605,6 +614,7 @@ class AppTheme {
       cardColor: _lightCardBg,
       dividerColor: _lightDivider,
       fontFamily: fontFamily,
+      dividerTheme: const DividerThemeData(color: _lightDivider, thickness: 1),
       textTheme: _buildTextTheme(false),
       appBarTheme: AppBarTheme(
         backgroundColor: Colors.transparent,

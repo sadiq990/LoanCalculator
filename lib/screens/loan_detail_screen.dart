@@ -478,8 +478,8 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
               child: Column(
                 crossAxisAlignment: CrossAxisAlignment.start,
                 children: [
-                  const Text('Payment Recorded!',
-                      style: TextStyle(fontWeight: FontWeight.w700, color: AppTheme.success)),
+                  Text('Payment Recorded!',
+                      style: TextStyle(fontWeight: FontWeight.w700, color: AppTheme.successText)),
                   if (isExtra)
                     Text(
                       'You paid ${formatCurrency(_lastPaymentAmount - loan.monthlyRequired, symbol: settings.currencySymbol)} extra!',
@@ -506,7 +506,7 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
           ),
           const SizedBox(height: 16),
           Text('🎉 Congratulations!',
-              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppTheme.success)),
+              style: TextStyle(fontSize: 24, fontWeight: FontWeight.w700, color: AppTheme.successText)),
           const SizedBox(height: 8),
           Text('You have fully paid off this loan!',
               style: TextStyle(fontSize: 16, color: AppTheme.textSecondary)),
@@ -631,7 +631,7 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
                       style: TextStyle(fontSize: 11, color: AppTheme.textLight)),
                   Text(
                     'With this payment, you can reduce monthly payment by ~${formatCurrency(extra / monthsLeft.clamp(1.0, 360.0), symbol: settings.currencySymbol)}',
-                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.success),
+                    style: TextStyle(fontSize: 12, fontWeight: FontWeight.w600, color: AppTheme.successText),
                   ),
                 ],
               ),
@@ -939,8 +939,8 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
                               ),
                               child: Text(
                                 '+${formatCurrency(payment.amount - loan.monthlyRequired, symbol: settings.currencySymbol)}',
-                                style: const TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
-                                    color: AppTheme.success),
+                                style: TextStyle(fontSize: 11, fontWeight: FontWeight.w600,
+                                    color: AppTheme.successText),
                               ),
                             ),
                         ],

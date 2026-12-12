@@ -17,7 +17,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
 
   final List<OnboardingData> _pages = [
     OnboardingData(
-      title: 'Welcome to Loan Tracker',
+      title: 'Welcome to Private Offline Tracker',
       description: 'The most elegant way to manage your debts and financial progress.',
       icon: Icons.account_balance_rounded,
       color: AppTheme.primary,
@@ -103,7 +103,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                           ),
                           const SizedBox(width: 10),
                           const Text(
-                            'Loan Tracker',
+                            'Private Offline Tracker',
                             style: TextStyle(fontWeight: FontWeight.w800, fontSize: 18, letterSpacing: -0.5),
                           ),
                         ],

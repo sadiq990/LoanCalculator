@@ -154,7 +154,7 @@ class _AmortizationScreenState extends State<AmortizationScreen> {
                     child: Column(
                       crossAxisAlignment: CrossAxisAlignment.start,
                       children: [
-                        Text('Simulation Result', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppTheme.success)),
+                        Text('Simulation Result', style: TextStyle(fontSize: 11, fontWeight: FontWeight.w700, color: AppTheme.successText)),
                         Text(
                           'Save ${formatCurrency(saved, symbol: symbol)} and $months months',
                           style: TextStyle(fontSize: 14, fontWeight: FontWeight.w700, color: AppTheme.textPrimary),

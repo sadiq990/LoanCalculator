@@ -231,7 +231,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                   style: TextStyle(
                                     fontSize: 12,
                                     fontWeight: FontWeight.w800,
-                                    color: AppTheme.success,
+                                    color: AppTheme.successText,
                                   ),
                                 ),
                                 const SizedBox(width: 4),
@@ -566,7 +566,7 @@ class _HomeScreenState extends State<HomeScreen> with TickerProviderStateMixin {
                                   style: TextStyle(
                                     fontSize: 11,
                                     fontWeight: FontWeight.w500,
-                                    color: AppTheme.warning,
+                                    color: AppTheme.warningText,
                                   ),
                                 ),
                               Text(

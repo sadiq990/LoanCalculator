@@ -424,7 +424,11 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
             ],
           ),
           const SizedBox(height: 24),
-          SizedBox(
+          Semantics(
+            label: 'Loans comparison chart. '
+                '${activeLoans.map((l) => '${l.name}: ${formatCurrency(l.totalAmount, symbol: symbol)}').join(', ')}',
+            excludeSemantics: true,
+            child: SizedBox(
             height: 200,
             child: BarChart(
               BarChartData(
@@ -488,6 +492,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                 }).toList(),
               ),
             ),
+          ),
           ),
         ],
       ),
@@ -558,7 +563,7 @@ class _AnalyticsScreenState extends State<AnalyticsScreen> {
                       style: TextStyle(
                         fontSize: 32,
                         fontWeight: FontWeight.w800,
-                        color: AppTheme.success,
+                        color: AppTheme.successText,
                       ),
                     ),
                     const SizedBox(height: 4),

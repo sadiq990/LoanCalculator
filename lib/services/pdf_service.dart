@@ -177,7 +177,7 @@ class PdfService {
             mainAxisAlignment: pw.MainAxisAlignment.spaceBetween,
             children: [
               pw.Text(
-                'Loan Tracker',
+                'Private Offline Tracker',
                 style: const pw.TextStyle(fontSize: 8, color: PdfColors.grey500),
               ),
               pw.Text(

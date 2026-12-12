@@ -62,7 +62,7 @@ void main() {
         throwsA(isA<FormatException>().having(
           (e) => e.message,
           'message',
-          contains('newer version of Loan Tracker'),
+          contains('newer version of Private Offline Tracker'),
         )),
       );
     });

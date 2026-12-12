@@ -116,7 +116,7 @@ class _LockScreenState extends State<LockScreen> with SingleTickerProviderStateM
               ),
               const SizedBox(height: 32),
               Text(
-                'Loan Tracker Locked',
+                'Private Offline Tracker Locked',
                 style: TextStyle(
                   fontSize: 24,
                   fontWeight: FontWeight.w800,

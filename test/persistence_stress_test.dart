@@ -248,7 +248,7 @@ void main() {
           isA<FormatException>().having(
             (e) => e.message,
             'message',
-            contains('newer version of Loan Tracker (schema version 99)'),
+            contains('newer version of Private Offline Tracker (schema version 99)'),
           ),
         ),
       );

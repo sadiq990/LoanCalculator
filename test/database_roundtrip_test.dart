@@ -1,5 +1,7 @@
 import 'dart:io';
 import 'package:flutter_test/flutter_test.dart';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive/hive.dart';
 import 'package:loan_calculator/core/database/database_helper.dart';
 import 'package:loan_calculator/models/loan.dart';
@@ -11,6 +13,8 @@ void main() {
   late Directory tempDir;
 
   setUp(() async {
+    FlutterSecureStorage.setMockInitialValues({});
+    SharedPreferences.setMockInitialValues({});
     tempDir = await Directory.systemTemp.createTemp('hive_roundtrip_test_');
     Hive.init(tempDir.path);
     if (!Hive.isAdapterRegistered(0)) {

@@ -1,4 +1,7 @@
+import 'dart:convert';
 import 'dart:io';
+import 'package:flutter_secure_storage/flutter_secure_storage.dart';
+import 'package:shared_preferences/shared_preferences.dart';
 import 'package:hive_flutter/hive_flutter.dart';
 import 'package:flutter/foundation.dart';
 import 'package:path_provider/path_provider.dart';
@@ -48,9 +51,26 @@ class DatabaseHelper {
 
       debugPrint('DatabaseHelper: Opening Hive boxes...');
 
+      // Loans are encrypted at rest (AES-256). The key lives in the iOS
+      // Keychain; a flag in SharedPreferences records that the box on disk
+      // is already encrypted, so an unencrypted box from an older version is
+      // migrated once instead of being misread.
+      final (key, keyIsNew) = await _loadOrCreateKey();
+      final prefs = await SharedPreferences.getInstance();
+      final alreadyEncrypted = prefs.getBool(_encryptedFlag) ?? false;
+      if (keyIsNew && alreadyEncrypted && await Hive.boxExists('loans')) {
+        // Encrypted data but its key is gone (e.g. restored without Keychain):
+        // keep the file as .bak instead of misreading it with a new key.
+        _hasCorruptedData = true;
+        _lastError = 'Encryption key not found';
+        await backupDamagedBox('loans', directoryPath: customDirectory);
+      }
+
       // Try to open boxes; if corrupted, move to backup and recover rather than deleting
       try {
-        _loansBox = await Hive.openBox<Loan>('loans');
+        _loansBox = await openEncryptedLoansBox(key,
+            alreadyEncrypted: alreadyEncrypted);
+        await prefs.setBool(_encryptedFlag, true);
         debugPrint('DatabaseHelper: Loans box opened successfully');
       } catch (e) {
         debugPrint('WARNING: Failed to open loans box: $e');
@@ -61,7 +81,9 @@ class DatabaseHelper {
         await backupDamagedBox('loans', directoryPath: customDirectory);
 
         // Open a fresh box so app remains functional and can offer recovery
-        _loansBox = await Hive.openBox<Loan>('loans');
+        _loansBox = await Hive.openBox<Loan>('loans',
+            encryptionCipher: HiveAesCipher(key));
+        await prefs.setBool(_encryptedFlag, true);
         debugPrint('DatabaseHelper: Reopened fresh loans box');
       }
 
@@ -72,6 +94,36 @@ class DatabaseHelper {
       debugPrint('Stack: ${StackTrace.current}');
       rethrow;
     }
+  }
+
+  static const _keyName = 'hive_loans_key_v1';
+  static const _encryptedFlag = 'loans_box_encrypted_v1';
+
+  static Future<(List<int>, bool)> _loadOrCreateKey() async {
+    const storage = FlutterSecureStorage();
+    final existing = await storage.read(key: _keyName);
+    if (existing != null) return (base64Decode(existing), false);
+    final key = Hive.generateSecureKey();
+    await storage.write(key: _keyName, value: base64Encode(key));
+    return (key, true);
+  }
+
+  /// Opens the loans box with AES encryption. When [alreadyEncrypted] is
+  /// false and an unencrypted box exists on disk, its loans are copied into
+  /// a new encrypted box and the plaintext file is removed.
+  static Future<Box<Loan>> openEncryptedLoansBox(List<int> key,
+      {required bool alreadyEncrypted}) async {
+    final cipher = HiveAesCipher(key);
+    if (!alreadyEncrypted && await Hive.boxExists('loans')) {
+      final plain = await Hive.openBox<Loan>('loans');
+      final entries = Map<dynamic, Loan>.from(plain.toMap());
+      await plain.deleteFromDisk();
+      final box = await Hive.openBox<Loan>('loans', encryptionCipher: cipher);
+      await box.putAll(entries);
+      await box.flush();
+      return box;
+    }
+    return Hive.openBox<Loan>('loans', encryptionCipher: cipher);
   }
 
   /// Safely backs up a damaged Hive box file to .bak without deleting user data

@@ -4,5 +4,5 @@ class AppDisclaimers {
 
   /// Prominent financial disclosure
   static const String financialDisclaimer =
-      'Estimates only. Not financial advice. Actual loan terms may differ. Loan Tracker does not offer, broker, or originate loans.';
+      'Estimates only. Not financial advice. Actual loan terms may differ. Private Offline Tracker does not offer, broker, or originate loans.';
 }

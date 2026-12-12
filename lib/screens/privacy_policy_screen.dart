@@ -26,7 +26,7 @@ class PrivacyPolicyScreen extends StatelessWidget {
           ),
           const SizedBox(height: 32),
           _section('1. Data Collection', 
-            'Loan Tracker is designed with privacy in mind. Your financial data, loan details, and payment history are stored locally on your device and are never transmitted to our servers.'),
+            'Private Offline Tracker is designed with privacy in mind. Your financial data, loan details, and payment history are stored locally on your device and are never transmitted to our servers.'),
           _section('2. Biometric Data', 
             'If you enable Biometric Unlock, authentication is handled by the operating system (Face ID or Touch ID). We do not have access to your biometric data.'),
           _section('3. PDF Export', 

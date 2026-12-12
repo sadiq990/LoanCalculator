@@ -679,7 +679,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 16),
           Text(
-            'Loan Tracker',
+            'Private Offline Tracker',
             style: TextStyle(
               fontSize: 18,
               fontWeight: FontWeight.w700,
@@ -751,7 +751,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           TextButton(
             onPressed: () => showLicensePage(
               context: context,
-              applicationName: 'Loan Tracker',
+              applicationName: 'Private Offline Tracker',
             ),
             child: Text(
               'Open-Source Licenses',
@@ -777,7 +777,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           ),
           const SizedBox(height: 12),
           Text(
-            'Loan Tracker',
+            'Private Offline Tracker',
             style: TextStyle(
               color: AppTheme.textLight.withValues(alpha: 0.6),
               fontSize: 12,
@@ -1111,7 +1111,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
         content: csvContent,
         fileName: fileName,
         mimeType: 'text/csv',
-        subject: 'Loan Tracker Export',
+        subject: 'Private Offline Tracker Export',
       );
 
       if (context.mounted) {

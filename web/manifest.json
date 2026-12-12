@@ -1,6 +1,6 @@
 {
-    "name": "loan",
-    "short_name": "loan",
+    "name": "Private Offline Tracker",
+    "short_name": "Offline Tracker",
     "start_url": ".",
     "display": "standalone",
     "background_color": "#0175C2",

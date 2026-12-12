@@ -1,4 +1,4 @@
-/// Legal and support links for Loan Tracker.
+/// Legal and support links for Private Offline Tracker.
 /// Pages live in docs/ and are served by GitHub Pages.
 class AppLinks {
   AppLinks._();

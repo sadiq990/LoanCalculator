@@ -1,4 +1,4 @@
-// Loan Tracker: animated intro logo (concept G, interest coin).
+// Private Offline Tracker: animated intro logo (concept G, interest coin).
 // Pure Flutter, no extra packages.
 //
 // Timeline (1.8 s in total):
@@ -99,7 +99,7 @@ class _LoanTrackerIntroState extends State<LoanTrackerIntro>
         ? const Color(0xFF60A5FA).withValues(alpha: 0.24)
         : Colors.white.withValues(alpha: 0.28);
     return Semantics(
-      label: 'Loan Tracker',
+      label: 'Private Offline Tracker',
       image: true,
       child: SizedBox.square(
         dimension: widget.size,
