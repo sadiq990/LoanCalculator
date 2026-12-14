@@ -5,6 +5,7 @@ import 'package:flutter_secure_storage/flutter_secure_storage.dart';
 import 'package:provider/provider.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import 'package:loan_calculator/app.dart';
+import 'package:loan_calculator/core/widgets/app_logo.dart';
 import 'package:loan_calculator/models/loan.dart';
 import 'package:loan_calculator/providers/settings_provider.dart';
 import 'package:loan_calculator/screens/lock_screen.dart';
@@ -120,21 +121,21 @@ void main() {
       await tester.pump(const Duration(milliseconds: 500));
 
       // Initially on resumed/active, privacy veil overlay is not displayed
-      expect(find.byIcon(Icons.account_balance_wallet_rounded), findsNothing);
+      expect(find.byType(AppLogo), findsNothing);
 
       // Simulate transition to inactive (e.g. user invokes iOS App Switcher)
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.inactive);
       await tester.pump();
 
       // Privacy veil icon & brand overlay must now be visible to conceal financial data
-      expect(find.byIcon(Icons.account_balance_wallet_rounded), findsOneWidget);
+      expect(find.byType(AppLogo), findsOneWidget);
 
       // Simulate resume back to active app
       tester.binding.handleAppLifecycleStateChanged(AppLifecycleState.resumed);
       await tester.pump();
 
       // Privacy veil should be removed
-      expect(find.byIcon(Icons.account_balance_wallet_rounded), findsNothing);
+      expect(find.byType(AppLogo), findsNothing);
     });
 
     testWidgets('Biometric prompt active flag prevents auto-lock loop', (WidgetTester tester) async {
@@ -165,7 +166,7 @@ void main() {
       await tester.pump();
 
       // Should safely resume without lock loop or privacy veil stuck
-      expect(find.byIcon(Icons.account_balance_wallet_rounded), findsNothing);
+      expect(find.byType(AppLogo), findsNothing);
     });
 
     testWidgets('Fresh install with Keychain leftovers: app starts unlocked with no PIN set', (WidgetTester tester) async {

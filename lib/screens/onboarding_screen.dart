@@ -1,6 +1,8 @@
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import '../core/widgets/app_logo.dart';
+import '../core/widgets/spinning_logo.dart';
 import '../core/theme/app_theme.dart';
 import '../providers/settings_provider.dart';
 
@@ -21,6 +23,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
       description: 'The most elegant way to manage your debts and financial progress.',
       icon: Icons.account_balance_rounded,
       color: AppTheme.primary,
+      showLogo: true,
     ),
     OnboardingData(
       title: 'Track Every Payment',
@@ -93,14 +96,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                     children: [
                       Row(
                         children: [
-                          Container(
-                            padding: const EdgeInsets.all(8),
-                            decoration: BoxDecoration(
-                              color: AppTheme.primary.withValues(alpha: 0.1),
-                              borderRadius: BorderRadius.circular(12),
-                            ),
-                            child: const Icon(Icons.account_balance_rounded, color: AppTheme.primary, size: 24),
-                          ),
+                          const AppLogo(size: 40),
                           const SizedBox(width: 10),
                           const Text(
                             'Private Offline Tracker',
@@ -148,6 +144,7 @@ class _OnboardingScreenState extends State<OnboardingScreen> {
                                     child: _AnimatedPulseIcon(
                                       icon: page.icon,
                                       color: page.color,
+                                      showLogo: page.showLogo,
                                     ),
                                   ),
                                 );
@@ -249,8 +246,9 @@ class OnboardingData {
   final String description;
   final IconData icon;
   final Color color;
+  final bool showLogo;
 
-  OnboardingData({required this.title, required this.description, required this.icon, required this.color});
+  OnboardingData({required this.title, required this.description, required this.icon, required this.color, this.showLogo = false});
 }
 
 class _BlurCircle extends StatelessWidget {
@@ -272,7 +270,8 @@ class _BlurCircle extends StatelessWidget {
 class _AnimatedPulseIcon extends StatefulWidget {
   final IconData icon;
   final Color color;
-  const _AnimatedPulseIcon({required this.icon, required this.color});
+  final bool showLogo;
+  const _AnimatedPulseIcon({required this.icon, required this.color, this.showLogo = false});
 
   @override
   State<_AnimatedPulseIcon> createState() => _AnimatedPulseIconState();
@@ -320,6 +319,9 @@ class _AnimatedPulseIconState extends State<_AnimatedPulseIcon> with SingleTicke
             ),
           ),
         ),
+        if (widget.showLogo)
+          const SpinningLogo(size: 128)
+        else
         Container(
           padding: const EdgeInsets.all(32),
           decoration: BoxDecoration(

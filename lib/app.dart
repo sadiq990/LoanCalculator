@@ -3,6 +3,7 @@ import 'package:flutter/foundation.dart';
 import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
+import 'core/widgets/app_logo.dart';
 import 'core/theme/app_theme.dart';
 import 'providers/settings_provider.dart';
 import 'services/storage_service.dart';
@@ -178,19 +179,7 @@ class _LoanAppState extends State<LoanApp> with WidgetsBindingObserver {
           child: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Container(
-                width: 96,
-                height: 96,
-                decoration: BoxDecoration(
-                  color: Colors.white.withValues(alpha: 0.18),
-                  shape: BoxShape.circle,
-                ),
-                child: const Icon(
-                  Icons.account_balance_wallet_rounded,
-                  size: 48,
-                  color: Colors.white,
-                ),
-              ),
+              const AppLogo(size: 96),
               const SizedBox(height: 20),
               const Text(
                 'Private Offline Tracker',

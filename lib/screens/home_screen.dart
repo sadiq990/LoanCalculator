@@ -7,6 +7,7 @@ import '../core/widgets/app_scaffold.dart';
 import '../core/widgets/glass_card.dart';
 import '../core/constants/loan_icons.dart';
 import '../core/utils/currency_formatter.dart';
+import '../core/utils/amount_input_formatter.dart';
 import '../models/loan.dart';
 import '../models/payment.dart';
 import '../services/storage_service.dart';
@@ -873,7 +874,7 @@ class _QuickPayBottomSheetState extends State<QuickPayBottomSheet> {
   }
 
   Future<void> _recordPayment(String text) async {
-    final amount = double.tryParse(text);
+    final amount = AddLoanScreen.parseAmount(text);
     if (amount != null && amount > 0) {
       final storage = Provider.of<StorageService>(context, listen: false);
       await storage.addPayment(widget.loan.id, Payment.create(amount: amount));
@@ -920,6 +921,7 @@ class _QuickPayBottomSheetState extends State<QuickPayBottomSheet> {
             TextField(
               controller: _controller,
               keyboardType: const TextInputType.numberWithOptions(decimal: true),
+              inputFormatters: [AmountInputFormatter()],
               autofocus: true,
               decoration: InputDecoration(
                 hintText: widget.loan.monthlyRequired.toStringAsFixed(0),

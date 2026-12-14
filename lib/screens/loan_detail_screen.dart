@@ -11,7 +11,8 @@ import '../core/widgets/animated_card.dart';
 import '../core/widgets/animated_button.dart';
 import '../core/constants/loan_icons.dart';
 import '../core/utils/currency_formatter.dart';
-import '../core/utils/input_formatters.dart';
+import '../core/utils/amount_input_formatter.dart';
+import 'add_loan_screen.dart';
 import '../models/loan.dart';
 import '../models/payment.dart';
 import '../services/storage_service.dart';
@@ -75,7 +76,7 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
   }
 
   Future<void> _recordPayment() async {
-    final amount = double.tryParse(_paymentController.text.replaceAll('.', '').replaceAll(',', '.'));
+    final amount = AddLoanScreen.parseAmount(_paymentController.text);
     if (amount == null || amount <= 0) {
       ScaffoldMessenger.of(context).showSnackBar(
         const SnackBar(content: Text('Please enter a valid amount'), backgroundColor: AppTheme.error),
@@ -414,41 +415,43 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
                   fgColor: Colors.white,
                 ),
               ),
-              Column(
-                mainAxisSize: MainAxisSize.min,
-                children: [
-                  Text(
-                    '${(value * 100).toStringAsFixed(0)}%',
-                    style: const TextStyle(
-                      color: Colors.white,
-                      fontSize: 28,
-                      fontWeight: FontWeight.w800,
-                    ),
+              // Accrued interest is shown in Loan Terms; the ring keeps 3 short lines.
+              SizedBox(
+                width: 104,
+                child: FittedBox(
+                  fit: BoxFit.scaleDown,
+                  child: Column(
+                    mainAxisSize: MainAxisSize.min,
+                    children: [
+                      Text(
+                        '${(value * 100).toStringAsFixed(0)}%',
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 30,
+                          fontWeight: FontWeight.w800,
+                          height: 1.1,
+                        ),
+                      ),
+                      const SizedBox(height: 2),
+                      Text(
+                        formatCurrency(loan.remainingDebt, symbol: settings.currencySymbol),
+                        style: const TextStyle(
+                          color: Colors.white,
+                          fontSize: 15,
+                          fontWeight: FontWeight.w700,
+                        ),
+                      ),
+                      Text(
+                        'remaining',
+                        style: TextStyle(
+                          color: Colors.white.withValues(alpha: 0.85),
+                          fontSize: 12,
+                          fontWeight: FontWeight.w500,
+                        ),
+                      ),
+                    ],
                   ),
-                  Text(
-                    formatCurrency(loan.remainingDebt, symbol: settings.currencySymbol),
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
-                      fontSize: 12,
-                      fontWeight: FontWeight.w600,
-                    ),
-                  ),
-                  Text(
-                    'remaining',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.6),
-                      fontSize: 11,
-                    ),
-                  ),
-                  Text(
-                    'Accrued interest: ${formatCurrency(loan.accruedInterest, symbol: settings.currencySymbol)}',
-                    style: TextStyle(
-                      color: Colors.white.withValues(alpha: 0.8),
-                      fontSize: 10,
-                      fontWeight: FontWeight.w500,
-                    ),
-                  ),
-                ],
+                ),
               ),
             ],
           );
@@ -540,10 +543,8 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
           const SizedBox(height: AppTheme.spacing16),
           TextFormField(
             controller: _paymentController,
-            keyboardType: TextInputType.number,
-            inputFormatters: [
-              CurrencyInputFormatter(),
-            ],
+            keyboardType: const TextInputType.numberWithOptions(decimal: true),
+            inputFormatters: [AmountInputFormatter()],
             style: const TextStyle(fontSize: 24, fontWeight: FontWeight.w700),
             decoration: InputDecoration(
               hintText: loan.monthlyRequired.toStringAsFixed(0),
@@ -567,7 +568,7 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
   }
 
   Widget _buildPaymentPreview(Loan loan, SettingsProvider settings) {
-    final extraAmount = double.tryParse(_paymentController.text.replaceAll('.', '').replaceAll(',', '.')) ?? loan.monthlyRequired;
+    final extraAmount = AddLoanScreen.parseAmount(_paymentController.text) ?? loan.monthlyRequired;
     final extra = (extraAmount - loan.monthlyRequired).clamp(0.0, double.infinity);
     
     if (extra <= 0) {

@@ -9,6 +9,7 @@ import '../app.dart';
 import '../core/constants/app_disclaimers.dart';
 import '../core/theme/app_theme.dart';
 import '../core/utils/currency_formatter.dart';
+import '../core/utils/amount_input_formatter.dart';
 import '../core/utils/simple_loan_calculator.dart';
 import '../core/widgets/animated_card.dart';
 import '../core/widgets/app_scaffold.dart';
@@ -60,7 +61,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     super.initState();
     if (widget.initialAmount != null) {
       final amt = widget.initialAmount!;
-      _amountController.text = amt == amt.roundToDouble() ? amt.toInt().toString() : amt.toStringAsFixed(2);
+      _amountController.text = formatAmountText(amt);
     }
     if (widget.initialRate != null) {
       _rateController.text = widget.initialRate!.toString();
@@ -133,7 +134,8 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
     final savedIsYears = prefs.getBool(_prefIsYears);
 
     if (savedAmount != null && savedAmount.isNotEmpty) {
-      _amountController.text = savedAmount;
+      final saved = AddLoanScreen.parseAmount(savedAmount);
+      _amountController.text = saved == null ? '' : formatAmountText(saved);
     }
     if (savedRate != null && savedRate.isNotEmpty) {
       _rateController.text = savedRate;
@@ -250,7 +252,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
   // Quick preset setters for ABB Bank style interactive feel
   void _setAmount(double amount) {
     HapticFeedback.selectionClick();
-    _amountController.text = amount.toInt().toString();
+    _amountController.text = formatAmountText(amount.roundToDouble());
     _recalculate(debounce: false);
     _persistInputs();
   }
@@ -493,6 +495,7 @@ class _CalculatorScreenState extends State<CalculatorScreen> {
                 TextField(
                   key: const Key('calc_amount_input'),
                   controller: _amountController,
+                  inputFormatters: [AmountInputFormatter()],
                   keyboardType:
                       const TextInputType.numberWithOptions(decimal: true),
                   textInputAction: TextInputAction.done,

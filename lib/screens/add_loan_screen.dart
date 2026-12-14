@@ -8,6 +8,7 @@ import '../core/widgets/app_scaffold.dart';
 import '../core/widgets/animated_button.dart';
 import '../core/constants/loan_icons.dart';
 import '../core/utils/currency_formatter.dart';
+import '../core/utils/amount_input_formatter.dart';
 import '../models/loan.dart';
 import '../services/storage_service.dart';
 import 'package:provider/provider.dart';
@@ -121,9 +122,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
   void initState() {
     super.initState();
     if (widget.initialAmount != null) {
-      _amountController.text = widget.initialAmount! % 1 == 0
-          ? widget.initialAmount!.toInt().toString()
-          : widget.initialAmount!.toString();
+      _amountController.text = formatAmountText(widget.initialAmount!);
     }
     if (widget.initialRate != null) {
       _rateController.text = widget.initialRate! % 1 == 0
@@ -430,9 +429,7 @@ class _AddLoanScreenState extends State<AddLoanScreen> {
           TextFormField(
             controller: _amountController,
             keyboardType: const TextInputType.numberWithOptions(decimal: true),
-            inputFormatters: [
-              FilteringTextInputFormatter.allow(RegExp(r'[\d.,]')),
-            ],
+            inputFormatters: [AmountInputFormatter()],
             style: Theme.of(context).textTheme.displaySmall?.copyWith(fontWeight: FontWeight.w800, color: AppTheme.textPrimary) ?? TextStyle(fontSize: 28, fontWeight: FontWeight.w800, color: AppTheme.textPrimary),
             decoration: InputDecoration(
               labelText: 'Loan Amount',

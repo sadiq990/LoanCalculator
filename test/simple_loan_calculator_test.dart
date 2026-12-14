@@ -296,7 +296,7 @@ void main() {
 
       // Verify controllers preserved their text
       final amountField = tester.widget<TextField>(find.byKey(const Key('calc_amount_input')));
-      expect(amountField.controller?.text, '25000');
+      expect(amountField.controller?.text, '25,000');
       final rateField = tester.widget<TextField>(find.byKey(const Key('calc_rate_input')));
       expect(rateField.controller?.text, '6.5');
       final termField = tester.widget<TextField>(find.byKey(const Key('calc_term_input')));

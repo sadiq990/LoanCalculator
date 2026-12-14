@@ -15,21 +15,20 @@ String getDefaultLocaleCurrencySymbol() {
   return '\$'; // fallback to USD if undetectable
 }
 
+/// Locale for numbers shown and typed in the app: the device locale, en_US on web.
+String numberLocale() {
+  if (kIsWeb) return 'en_US';
+  try {
+    final name = Platform.localeName;
+    if (name.isNotEmpty && NumberFormat.localeExists(name)) return name;
+  } catch (_) {}
+  return 'en_US';
+}
+
 class CurrencyFormatter {
   static String format(double amount, {String? symbol, String? locale}) {
     final effectiveSymbol = symbol ?? getDefaultLocaleCurrencySymbol();
-    String effectiveLocale = 'en_US';
-    if (locale != null) {
-      effectiveLocale = locale;
-    } else if (!kIsWeb) {
-      try {
-        if (Platform.localeName.isNotEmpty) {
-          effectiveLocale = Platform.localeName;
-        }
-      } catch (_) {
-        effectiveLocale = 'en_US';
-      }
-    }
+    final effectiveLocale = locale ?? numberLocale();
 
     try {
       return NumberFormat.currency(
