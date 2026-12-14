@@ -1,8 +1,11 @@
-﻿import 'package:flutter/material.dart';
+import 'dart:async';
+
+import 'package:flutter/material.dart';
 import 'package:flutter/services.dart';
 import 'package:provider/provider.dart';
 import 'app.dart';
 import 'providers/settings_provider.dart';
+import 'services/reminder_service.dart';
 import 'services/storage_service.dart';
 
 void main() async {
@@ -33,6 +36,18 @@ void main() async {
     debugPrint('Main: Loading settings...');
     await settingsProvider.loadSettingsAsync();
     debugPrint('Main: Settings loaded successfully');
+
+    // Payment reminders: reschedule whenever loans or reminder settings change.
+    await ReminderService.instance.init();
+    Future<void> syncReminders() async => ReminderService.instance.sync(
+          loans: await storageService.getLoans(),
+          reminderDays: settingsProvider.loanReminderDays,
+          time: settingsProvider.reminderTime,
+          currencySymbol: settingsProvider.currencySymbol,
+        );
+    storageService.revision.addListener(syncReminders);
+    settingsProvider.addListener(syncReminders);
+    unawaited(syncReminders());
 
     debugPrint('Main: Starting app...');
     runApp(

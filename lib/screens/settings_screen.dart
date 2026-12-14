@@ -8,6 +8,7 @@ import 'package:url_launcher/url_launcher.dart';
 import '../core/constants/app_links.dart';
 import '../core/constants/feature_flags.dart';
 import '../core/constants/app_disclaimers.dart';
+import '../services/reminder_service.dart';
 import '../services/backup_service.dart';
 import 'package:shared_preferences/shared_preferences.dart';
 import '../core/theme/app_theme.dart';
@@ -125,7 +126,7 @@ class _SettingsScreenState extends State<SettingsScreen> {
           _buildCurrencySelector(context, settings),
           const SizedBox(height: 12),
           _buildOpenAppOnSelector(context, settings),
-          if (FeatureFlags.kRemindersEnabled) ...[
+          if (FeatureFlags.kRemindersEnabled && ReminderService.instance.isSupported) ...[
             const SizedBox(height: 12),
             _buildReminderSelector(context, settings),
           ],
@@ -411,8 +412,12 @@ class _SettingsScreenState extends State<SettingsScreen> {
                     ListTile(
                       leading: buildGradientIcon(loan.iconId, size: 32),
                       title: Text(loan.name, style: TextStyle(fontWeight: FontWeight.w600, fontSize: 15, color: AppTheme.textPrimary)),
-                      subtitle: isEnabled 
-                        ? Text('Remind $days days before', style: TextStyle(fontSize: 12, color: AppTheme.primary)) 
+                      subtitle: isEnabled
+                        ? Text(
+                            days == 0
+                                ? 'On payment day (day ${loan.paymentDay}), 9:00'
+                                : '$days ${days == 1 ? 'day' : 'days'} before payment day, 9:00',
+                            style: TextStyle(fontSize: 12, color: AppTheme.primary))
                         : Text('Off', style: TextStyle(fontSize: 12, color: AppTheme.textLight)),
                       trailing: Row(
                         mainAxisSize: MainAxisSize.min,
@@ -432,9 +437,18 @@ class _SettingsScreenState extends State<SettingsScreen> {
                           Switch.adaptive(
                             value: isEnabled,
                             activeThumbColor: AppTheme.primary,
-                            onChanged: (val) {
+                            onChanged: (val) async {
                               if (val) {
-                                settings.setReminderDays(loan.id, 5); // default 5
+                                final granted = await ReminderService.instance.requestPermission();
+                                if (!granted) {
+                                  if (context.mounted) {
+                                    ScaffoldMessenger.of(context).showSnackBar(const SnackBar(
+                                      content: Text('Notifications are off. Turn them on in iOS Settings to get payment reminders.'),
+                                    ));
+                                  }
+                                  return;
+                                }
+                                settings.setReminderDays(loan.id, 0); // on the payment day
                               } else {
                                 settings.removeReminder(loan.id);
                               }
@@ -460,11 +474,11 @@ class _SettingsScreenState extends State<SettingsScreen> {
       builder: (context) => StatefulBuilder(
         builder: (context, setState) => AlertDialog(
           backgroundColor: Theme.of(context).scaffoldBackgroundColor,
-          title: Text('Days Before Payment', style: TextStyle(color: AppTheme.textPrimary)),
+          title: Text('Remind Me', style: TextStyle(color: AppTheme.textPrimary)),
           content: Column(
             mainAxisSize: MainAxisSize.min,
             children: [
-              Text('$selected days', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.primary)),
+              Text(selected == 0 ? 'On payment day' : '$selected ${selected == 1 ? 'day' : 'days'} before', style: TextStyle(fontSize: 24, fontWeight: FontWeight.bold, color: AppTheme.primary)),
               SliderTheme(
                 data: SliderTheme.of(context).copyWith(
                   activeTrackColor: AppTheme.primary,
@@ -474,9 +488,9 @@ class _SettingsScreenState extends State<SettingsScreen> {
                 ),
                 child: Slider(
                   value: selected.toDouble(),
-                  min: 1,
+                  min: 0,
                   max: 14,
-                  divisions: 13,
+                  divisions: 14,
                   onChanged: (v) => setState(() => selected = v.toInt()),
                 ),
               ),
