@@ -12,6 +12,7 @@ import '../core/widgets/animated_button.dart';
 import '../core/constants/loan_icons.dart';
 import '../core/utils/currency_formatter.dart';
 import '../core/utils/amount_input_formatter.dart';
+import '../core/utils/progress_message.dart';
 import 'add_loan_screen.dart';
 import '../models/loan.dart';
 import '../models/payment.dart';
@@ -287,6 +288,19 @@ class _LoanDetailScreenState extends State<LoanDetailScreen>
             const SizedBox(height: 20),
             // Progress Ring
             _buildProgressRing(loan, progress, settings),
+            const SizedBox(height: 14),
+            Text(
+              progressMessage(
+                paymentCount: loan.payments.length,
+                progress: progress,
+                remaining: formatCurrency(loan.remainingDebt, symbol: settings.currencySymbol),
+                monthsLeft: loan.simulatePayoff().monthsToPayoff,
+                isPaidOff: loan.isPaidOff,
+                now: DateTime.now(),
+              ),
+              textAlign: TextAlign.center,
+              style: const TextStyle(color: Colors.white, fontSize: 14, fontWeight: FontWeight.w600, height: 1.35),
+            ),
           ],
         ),
       ),
